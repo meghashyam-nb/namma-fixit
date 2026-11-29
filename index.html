@@ -154,19 +154,16 @@
   <!-- Hero image is the LCP element: connect early and start fetching it with the HTML -->
   <link rel="preconnect" href="https://images.unsplash.com" />
   <link rel="preload" as="image" fetchpriority="high"
-        href="https://images.unsplash.com/photo-1621905251918-48416bd8575a?w=1600&q=70&auto=format&fit=crop"
-        imagesrcset="https://images.unsplash.com/photo-1621905251918-48416bd8575a?w=800&q=62&auto=format&fit=crop 800w,
-                     https://images.unsplash.com/photo-1621905251918-48416bd8575a?w=1400&q=68&auto=format&fit=crop 1400w,
-                     https://images.unsplash.com/photo-1621905251918-48416bd8575a?w=2000&q=70&auto=format&fit=crop 2000w"
+        href="https://images.unsplash.com/photo-1621905251918-48416bd8575a?w=1600&q=57&auto=format&fit=crop"
+        imagesrcset="https://images.unsplash.com/photo-1621905251918-48416bd8575a?w=800&q=52&auto=format&fit=crop 800w,
+                     https://images.unsplash.com/photo-1621905251918-48416bd8575a?w=1400&q=56&auto=format&fit=crop 1400w,
+                     https://images.unsplash.com/photo-1621905251918-48416bd8575a?w=2000&q=57&auto=format&fit=crop 2000w"
         imagesizes="100vw" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
 
-  <!-- ── GSAP + ScrollTrigger ── -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" crossorigin="anonymous" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" crossorigin="anonymous" defer></script>
   <style>
 :root{--brand:#1B4FD8;--brand-dark:#1540B0;--brand-light:#EEF3FF;--ink:#111827;--ink-2:#374151;--muted:#6B7280;--border:#E8EAED;--bg:#F5F5F7;--surface:#fff;--green:#25D366;--green-dk:#1DA851;--radius-xl:22px;--radius-lg:16px;--radius-sm:12px;--shadow-sm:0 1px 2px rgba(16,24,40,.04),0 2px 8px rgba(16,24,40,.04);--shadow-md:0 1px 2px rgba(16,24,40,.04),0 6px 16px rgba(16,24,40,.06),0 12px 28px rgba(16,24,40,.05);--shadow-lg:0 2px 4px rgba(16,24,40,.03),0 12px 28px rgba(16,24,40,.08),0 32px 64px rgba(16,24,40,.07);--ease:cubic-bezier(.32,.72,0,1);--spring:cubic-bezier(.34,1.56,.64,1)}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -175,17 +172,11 @@ body{font-family:'Inter',system-ui,sans-serif;background:#fff;color:var(--ink);-
 h1,h2,h3,h4,.sec-title,.scard-name,.step-t,.logo-name,.cta-text h2,.faq-q{font-family:'Plus Jakarta Sans','Inter',system-ui,sans-serif}
 .container{max-width:1180px;margin:0 auto;padding:0 24px}
 
-/* Preloader */
-#preloader{position:fixed;inset:0;z-index:9999;background:#fff;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:18px;transition:opacity .5s,visibility .5s;animation:preOut .4s 2.2s ease forwards}
-@keyframes preOut{to{opacity:0;visibility:hidden;pointer-events:none}}
-#preloader.done{opacity:0;visibility:hidden;pointer-events:none}
-.pre-logo{font-family:'Plus Jakarta Sans',sans-serif;font-size:1.55rem;font-weight:900;color:var(--ink);letter-spacing:-.04em;display:flex;align-items:center;gap:12px}
-.pre-logo span{color:var(--brand)}
-.pre-nf{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:11px;background:linear-gradient(135deg,#2563EB,#1B4FD8);font-size:.95rem;font-weight:900;color:#fff;box-shadow:0 4px 14px rgba(27,79,216,.35);flex-shrink:0}
-.pre-bar{width:150px;height:3px;background:#E5E7EB;border-radius:3px;overflow:hidden}
-.pre-fill{height:100%;background:linear-gradient(90deg,#1B4FD8,#60A5FA);border-radius:3px;animation:prefill 1.3s cubic-bezier(.4,0,.2,1) forwards}
-@keyframes prefill{from{width:0}to{width:100%}}
-.pre-sub{font-size:.68rem;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;font-weight:600}
+/* Hero headline word reveal (JS wraps each word; CSS does the motion) */
+.hero h1.is-split{animation:none;opacity:1}
+.wrd-mask{display:inline-block;overflow:hidden;vertical-align:bottom;line-height:1.08}
+.wrd{display:inline-block;animation:wordUp .9s var(--ease) backwards}
+@keyframes wordUp{from{transform:translateY(112%);opacity:0}to{transform:none;opacity:1}}
 
 /* Scroll bar */
 #scroll-bar{position:fixed;top:0;left:0;z-index:9998;height:3px;width:0%;background:linear-gradient(90deg,#1B4FD8,#25D366);transition:width .1s linear}
@@ -359,13 +350,6 @@ nav.scrolled{box-shadow:0 2px 20px rgba(0,0,0,.07)}
 .cat-item:nth-child(9){animation-delay:.9s}.cat-item:nth-child(10){animation-delay:.935s}
 .cat-item:nth-child(11){animation-delay:.97s}.cat-item:nth-child(12){animation-delay:1.005s}
 
-/* Stats strip */
-.stats-strip{background:var(--ink);padding:44px 0}
-.stats-grid{display:grid;grid-template-columns:repeat(4,1fr)}
-.stat-item{text-align:center;padding:16px 20px;border-right:1px solid rgba(255,255,255,.08)}
-.stat-item:last-child{border-right:none}
-.stat-val{font-family:'Plus Jakarta Sans',sans-serif;font-size:2rem;font-weight:900;color:#fff;letter-spacing:-.04em;display:block}
-.stat-lab{font-size:.76rem;color:rgba(255,255,255,.45);margin-top:4px}
 
 /* Services */
 .services{padding:88px 0;background:#fff}
@@ -476,21 +460,7 @@ footer{background:#fff;border-top:1px solid var(--border);padding:56px 0 28px}
 .fab-ring{position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(37,211,102,.3);animation:ring-pulse 2.6s ease-in-out infinite}
 @keyframes ring-pulse{0%,100%{transform:scale(1);opacity:.9}60%{transform:scale(1.2);opacity:0}}
 
-/* Coastline */
-.coastline-path{stroke-dasharray:2500;stroke-dashoffset:2500}
 
-/* Map animations */
-.mcd{animation:dotPulse 3s ease-in-out infinite}
-.mcd-2{animation:dotPulse 3s .8s ease-in-out infinite}
-.mcd-ring{animation:ringExpand 3s ease-out infinite;transform-box:fill-box;transform-origin:center}
-.mcd-ring-2{animation:ringExpand 3s 1.2s ease-out infinite;transform-box:fill-box;transform-origin:center}
-@keyframes dotPulse{0%,100%{opacity:.55}50%{opacity:1}}
-@keyframes ringExpand{0%{transform:scale(1);opacity:.25}100%{transform:scale(2.4);opacity:0}}
-.sonar-ring{transform-box:fill-box;transform-origin:center;animation:sonarPing 2.8s ease-out infinite}
-.sonar-ring-2{transform-box:fill-box;transform-origin:center;animation:sonarPing 2.8s 1.4s ease-out infinite}
-@keyframes sonarPing{0%{transform:scale(1);opacity:.3}100%{transform:scale(3.5);opacity:0}}
-.river-path{stroke-dasharray:28 14;animation:riverFlow 3.5s linear infinite}
-@keyframes riverFlow{to{stroke-dashoffset:-42}}
 
 /* Call-to-call buttons */
 .nav-call{display:flex;align-items:center;gap:7px;background:var(--brand);color:#fff;font-size:.85rem;font-weight:700;padding:9px 18px;border-radius:8px;text-decoration:none;transition:background .2s,transform .2s;white-space:nowrap}
@@ -567,7 +537,7 @@ footer{background:#fff;border-top:1px solid var(--border);padding:56px 0 28px}
 .assure span{font-size:.78rem;color:var(--muted);line-height:1.55;display:block}
 
 /* Z-index */
-section,nav,footer,.ann-bar,.emergency,.cta-wrap,.stats-strip{position:relative;z-index:1}
+section,nav,footer,.ann-bar,.emergency,.cta-wrap{position:relative;z-index:1}
 
 /* ══ iOS-style polish ══ */
 
@@ -638,10 +608,6 @@ a:focus-visible,button:focus-visible,input:focus-visible{
   .why-right{display:none}
   .why-layout{grid-template-columns:1fr;gap:40px}
   .coverage-inner{grid-template-columns:1fr}
-  .stats-grid{grid-template-columns:repeat(2,1fr)}
-  .stat-item{border-bottom:1px solid rgba(255,255,255,.08)}
-  .stat-item:nth-child(odd){border-right:1px solid rgba(255,255,255,.08)}
-  .stat-item:last-child,.stat-item:nth-last-child(2):nth-child(odd){border-bottom:none}
 }
 @media(max-width:768px){
   .nav-links,.nav-city,.nav-wa,.nav-call{display:none}
@@ -688,13 +654,6 @@ a:focus-visible,button:focus-visible,input:focus-visible{
   </style>
 </head>
 <body>
-
-<!-- Preloader -->
-<div id="preloader">
-  <div class="pre-logo"><span class="pre-nf">NF</span> Namma <span>Fixit</span></div>
-  <div class="pre-bar"><div class="pre-fill"></div></div>
-  <div class="pre-sub">Loading your home services</div>
-</div>
 
 <!-- Scroll progress -->
 <div id="scroll-bar"></div>
@@ -760,10 +719,10 @@ a:focus-visible,button:focus-visible,input:focus-visible{
 <!-- ██ HERO ██ -->
 <section class="hero">
   <img class="hero-img"
-       src="https://images.unsplash.com/photo-1621905251918-48416bd8575a?w=1600&q=70&auto=format&fit=crop"
-       srcset="https://images.unsplash.com/photo-1621905251918-48416bd8575a?w=800&q=62&auto=format&fit=crop 800w,
-               https://images.unsplash.com/photo-1621905251918-48416bd8575a?w=1400&q=68&auto=format&fit=crop 1400w,
-               https://images.unsplash.com/photo-1621905251918-48416bd8575a?w=2000&q=70&auto=format&fit=crop 2000w"
+       src="https://images.unsplash.com/photo-1621905251918-48416bd8575a?w=1600&q=57&auto=format&fit=crop"
+       srcset="https://images.unsplash.com/photo-1621905251918-48416bd8575a?w=800&q=52&auto=format&fit=crop 800w,
+               https://images.unsplash.com/photo-1621905251918-48416bd8575a?w=1400&q=56&auto=format&fit=crop 1400w,
+               https://images.unsplash.com/photo-1621905251918-48416bd8575a?w=2000&q=57&auto=format&fit=crop 2000w"
        sizes="100vw"
        alt="Electrician repairing an electrical panel in Mangalore"
        fetchpriority="high" decoding="async" />
@@ -879,7 +838,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{
     <div class="services-grid">
 
       <div class="scard reveal" onclick="openWA('Hi! I need electrical services in Mangalore/Udupi.')">
-        <div class="scard-img-wrap"><img src="https://images.unsplash.com/photo-1621905251918-48416bd8575a?w=600&q=80&auto=format&fit=crop" alt="Electrical Services" loading="lazy"/><span class="scard-emoji-badge">⚡</span></div>
+        <div class="scard-img-wrap"><img src="https://images.unsplash.com/photo-1621905251918-48416bd8575a?w=600&q=66&auto=format&fit=crop" alt="Electrical Services" loading="lazy"/><span class="scard-emoji-badge">⚡</span></div>
         <div class="scard-name">Electrical Services</div>
         <div class="scard-desc">Licensed electricians for every job — socket installations, wiring faults, panel upgrades, and safety audits. Code-compliant, every time.</div>
         <ul class="scard-list">
@@ -895,7 +854,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{
       </div>
 
       <div class="scard reveal d1" onclick="openWA('Hi! I need plumbing services in Mangalore/Udupi.')">
-        <div class="scard-img-wrap"><img src="https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?w=600&q=80&auto=format&fit=crop" alt="Plumbing" loading="lazy"/><span class="scard-emoji-badge">🚿</span></div>
+        <div class="scard-img-wrap"><img src="https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?w=600&q=66&auto=format&fit=crop" alt="Plumbing" loading="lazy"/><span class="scard-emoji-badge">🚿</span></div>
         <div class="scard-name">Plumbing</div>
         <div class="scard-desc">Emergency or planned — our plumbers arrive fast, diagnose accurately, and leave no mess. Fully equipped for leaks, blockages, and installations.</div>
         <ul class="scard-list">
@@ -911,7 +870,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{
       </div>
 
       <div class="scard reveal d2" onclick="openWA('Hi! I need AC service in Mangalore/Udupi.')">
-        <div class="scard-img-wrap"><img src="https://images.unsplash.com/photo-1662556153586-223039dc8152?w=600&q=80&auto=format&fit=crop" alt="AC & HVAC" loading="lazy"/><span class="scard-emoji-badge">❄️</span></div>
+        <div class="scard-img-wrap"><img src="https://images.unsplash.com/photo-1662556153586-223039dc8152?w=600&q=66&auto=format&fit=crop" alt="AC & HVAC" loading="lazy"/><span class="scard-emoji-badge">❄️</span></div>
         <div class="scard-name">AC &amp; HVAC</div>
         <div class="scard-desc">Beat the coastal heat. We install, service, and repair all brands — split AC, cassette, window, and central air systems with genuine parts.</div>
         <ul class="scard-list">
@@ -927,7 +886,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{
       </div>
 
       <div class="scard reveal" onclick="openWA('Hi! I need carpentry services in Mangalore/Udupi.')">
-        <div class="scard-img-wrap"><img src="https://images.unsplash.com/photo-1504148455328-c376907d081c?w=600&q=80&auto=format&fit=crop" alt="Carpentry" loading="lazy"/><span class="scard-emoji-badge">🔨</span></div>
+        <div class="scard-img-wrap"><img src="https://images.unsplash.com/photo-1504148455328-c376907d081c?w=600&q=66&auto=format&fit=crop" alt="Carpentry" loading="lazy"/><span class="scard-emoji-badge">🔨</span></div>
         <div class="scard-name">Carpentry</div>
         <div class="scard-desc">Skilled craftsmen for custom furniture, modular kitchens, wardrobes, door fitting, and all wooden work — precise and beautifully finished.</div>
         <ul class="scard-list">
@@ -942,7 +901,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{
       </div>
 
       <div class="scard reveal d1" onclick="openWA('Hi! I need painting services in Mangalore/Udupi.')">
-        <div class="scard-img-wrap"><img src="https://images.unsplash.com/photo-1562259949-e8e7689d7828?w=600&q=80&auto=format&fit=crop" alt="Painting" loading="lazy"/><span class="scard-emoji-badge">🎨</span></div>
+        <div class="scard-img-wrap"><img src="https://images.unsplash.com/photo-1562259949-e8e7689d7828?w=600&q=66&auto=format&fit=crop" alt="Painting" loading="lazy"/><span class="scard-emoji-badge">🎨</span></div>
         <div class="scard-name">Painting &amp; Finishing</div>
         <div class="scard-desc">Professional painters who do it right — proper surface prep, premium paints, and clean edges. Interior, exterior, and texture finishes available.</div>
         <ul class="scard-list">
@@ -958,7 +917,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{
       </div>
 
       <div class="scard reveal" onclick="openWA('Hi! I need home security installation in Mangalore/Udupi.')">
-        <div class="scard-img-wrap"><img src="https://images.unsplash.com/photo-1558002038-1055907df827?w=600&q=80&auto=format&fit=crop" alt="Security Systems" loading="lazy"/><span class="scard-emoji-badge">🔒</span></div>
+        <div class="scard-img-wrap"><img src="https://images.unsplash.com/photo-1558002038-1055907df827?w=600&q=66&auto=format&fit=crop" alt="Security Systems" loading="lazy"/><span class="scard-emoji-badge">🔒</span></div>
         <div class="scard-name">CCTV Installation</div>
         <div class="scard-desc">Protect your home with professional CCTV surveillance — indoor, outdoor, and IP cameras installed and configured by certified technicians.</div>
         <ul class="scard-list">
@@ -974,7 +933,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{
       </div>
 
       <div class="scard reveal d1" onclick="openWA('Hi! I need appliance repair in Mangalore/Udupi.')">
-        <div class="scard-img-wrap"><img src="https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?w=600&q=80&auto=format&fit=crop" alt="Appliance Repair" loading="lazy"/><span class="scard-emoji-badge">🔧</span></div>
+        <div class="scard-img-wrap"><img src="https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?w=600&q=66&auto=format&fit=crop" alt="Appliance Repair" loading="lazy"/><span class="scard-emoji-badge">🔧</span></div>
         <div class="scard-name">Appliance Repair</div>
         <div class="scard-desc">Don't replace it — we fix it. Certified technicians repair all major home appliances on-site, using genuine OEM spare parts.</div>
         <ul class="scard-list">
@@ -990,7 +949,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{
       </div>
 
       <div class="scard reveal d2" onclick="openWA('Hi! I need pest control in Mangalore/Udupi.')">
-        <div class="scard-img-wrap"><img src="https://images.unsplash.com/photo-1707943768453-7850f916ebde?w=600&q=80&auto=format&fit=crop" alt="Pest Control" loading="lazy"/><span class="scard-emoji-badge">🐛</span></div>
+        <div class="scard-img-wrap"><img src="https://images.unsplash.com/photo-1707943768453-7850f916ebde?w=600&q=66&auto=format&fit=crop" alt="Pest Control" loading="lazy"/><span class="scard-emoji-badge">🐛</span></div>
         <div class="scard-name">Pest Control</div>
         <div class="scard-desc">Coastal homes need protection. Our certified pest control team handles cockroaches, termites, rodents, and mosquitoes — safe for families and pets.</div>
         <ul class="scard-list">
@@ -1005,7 +964,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{
 
       <div class="scard reveal visible d1" onclick="openWA('Hi! I need masonry or brickwork services in Mangalore/Udupi.')">
         <div class="scard-img-wrap">
-          <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600&q=80&auto=format&fit=crop" alt="Masonry" loading="lazy"/>
+          <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600&q=66&auto=format&fit=crop" alt="Masonry" loading="lazy"/>
           <span class="scard-emoji-badge">🧱</span>
         </div>
         <div class="scard-name">Masonry &amp; Brickwork</div>
@@ -1024,7 +983,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{
 
       <div class="scard reveal visible d2" onclick="openWA('Hi! I need ply work or interior fit-out services in Mangalore/Udupi.')">
         <div class="scard-img-wrap">
-          <img src="https://images.unsplash.com/photo-1631889993959-41b4e9c6e3c5?w=600&q=80&auto=format&fit=crop" alt="Ply Work" loading="lazy"/>
+          <img src="https://images.unsplash.com/photo-1631889993959-41b4e9c6e3c5?w=600&q=66&auto=format&fit=crop" alt="Ply Work" loading="lazy"/>
           <span class="scard-emoji-badge">🪵</span>
         </div>
         <div class="scard-name">Ply &amp; Interior Work</div>
@@ -1047,9 +1006,9 @@ a:focus-visible,button:focus-visible,input:focus-visible{
 <!-- ██ CHAPTER — one number ██ -->
 <section class="chapter" data-parallax>
   <img class="chapter-img"
-       src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1600&q=68&auto=format&fit=crop"
-       srcset="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&q=60&auto=format&fit=crop 800w,
-               https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1600&q=68&auto=format&fit=crop 1600w"
+       src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1600&q=56&auto=format&fit=crop"
+       srcset="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&q=52&auto=format&fit=crop 800w,
+               https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1600&q=56&auto=format&fit=crop 1600w"
        sizes="100vw" alt="Bright modern living room interior" loading="lazy" decoding="async" />
   <div class="chapter-scrim" aria-hidden="true"></div>
   <div class="container chapter-inner">
@@ -1405,9 +1364,9 @@ a:focus-visible,button:focus-visible,input:focus-visible{
 <!-- ██ CHAPTER — local ██ -->
 <section class="chapter chapter-right" data-parallax>
   <img class="chapter-img"
-       src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1600&q=68&auto=format&fit=crop"
-       srcset="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=60&auto=format&fit=crop 800w,
-               https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1600&q=68&auto=format&fit=crop 1600w"
+       src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1600&q=56&auto=format&fit=crop"
+       srcset="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=52&auto=format&fit=crop 800w,
+               https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1600&q=56&auto=format&fit=crop 1600w"
        sizes="100vw" alt="Modern home exterior at dusk" loading="lazy" decoding="async" />
   <div class="chapter-scrim" aria-hidden="true"></div>
   <div class="container chapter-inner">
@@ -2053,72 +2012,36 @@ document.querySelectorAll('a[href^="#"]').forEach(function(a) {
   document.querySelectorAll('.reveal').forEach(function(el) { io.observe(el); });
 })();
 
-// GSAP init
-try { gsap.registerPlugin(ScrollTrigger); } catch(e) {}
+// Hero headline — word-by-word reveal, done with CSS instead of a library.
+// Each word is wrapped in an overflow-hidden mask and slid up on a stagger.
+(function() {
+  var h1 = document.querySelector('.hero h1');
+  if (!h1) return;
+  if (window.matchMedia('(prefers-reduced-motion:reduce)').matches) return;
 
-// Preloader dismiss
-window.addEventListener('load', function() {
-  var pre = document.getElementById('preloader');
-  setTimeout(function() {
-    pre.classList.add('done');
-    setTimeout(function() { pre.style.display = 'none'; launchHero(); }, 650);
-  }, 1200);
-});
-setTimeout(function() {
-  var pre = document.getElementById('preloader');
-  if (pre && !pre.classList.contains('done')) {
-    pre.classList.add('done');
-    setTimeout(function() { pre.style.display = 'none'; launchHero(); }, 650);
-  }
-}, 3000);
-
-// Hero entrance
-var _heroLaunched = false;
-function launchHero() {
-  if (_heroLaunched) return;
-  _heroLaunched = true;
-  if (typeof gsap !== 'undefined') {
-    var h1 = document.querySelector('.hero h1');
-    if (h1) {
-      h1.style.animation = 'none';
-      h1.style.opacity = '1';
-      var walk = document.createTreeWalker(h1, NodeFilter.SHOW_TEXT);
-      var nodes = []; while (walk.nextNode()) nodes.push(walk.currentNode);
-      nodes.forEach(function(n) {
-        var frag = document.createDocumentFragment();
-        n.textContent.split(/(\s+)/).forEach(function(w) {
-          if (/^\s+$/.test(w)) { frag.appendChild(document.createTextNode(w)); return; }
-          if (!w) return;
-          var o = document.createElement('span');
-          o.style.cssText = 'display:inline-block;overflow:hidden;vertical-align:bottom;line-height:1.15';
-          var i = document.createElement('span');
-          i.className = 'wrd'; i.style.display = 'inline-block';
-          i.textContent = w; o.appendChild(i); frag.appendChild(o);
-        });
-        n.parentNode.replaceChild(frag, n);
-      });
-      gsap.fromTo('.wrd', { y: '110%', opacity: 0 }, { y: '0%', opacity: 1, duration: 1.1, stagger: 0.055, ease: 'power4.out', delay: 0.2 });
-    }
-    gsap.to('.coastline-path', { strokeDashoffset: 0, duration: 3.5, ease: 'power2.inOut', delay: 0.4 });
-    if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh();
-  }
-  document.querySelectorAll('.reveal').forEach(function(el) { el.classList.add('visible'); });
-}
-
-// Animated counter (one-time per element)
-if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
-  document.querySelectorAll('[data-to]').forEach(function(el) {
-    ScrollTrigger.create({
-      trigger: el, start: 'top 85%', once: true,
-      onEnter: function() {
-        var to = +el.dataset.to, suf = el.dataset.suffix || '';
-        gsap.fromTo({ v: 0 }, { v: to, duration: 2, ease: 'power2.out',
-          onUpdate: function() { el.textContent = Math.round(this.targets()[0].v) + suf; }
-        });
-      }
+  var walk = document.createTreeWalker(h1, NodeFilter.SHOW_TEXT);
+  var nodes = []; while (walk.nextNode()) nodes.push(walk.currentNode);
+  var i = 0;
+  nodes.forEach(function(n) {
+    if (!n.textContent.trim()) return;
+    var frag = document.createDocumentFragment();
+    n.textContent.split(/(\s+)/).forEach(function(w) {
+      if (/^\s+$/.test(w)) { frag.appendChild(document.createTextNode(w)); return; }
+      if (!w) return;
+      var mask = document.createElement('span');
+      mask.className = 'wrd-mask';
+      var inner = document.createElement('span');
+      inner.className = 'wrd';
+      inner.style.animationDelay = (0.16 + i * 0.055).toFixed(3) + 's';
+      inner.textContent = w;
+      mask.appendChild(inner);
+      frag.appendChild(mask);
+      i++;
     });
+    n.parentNode.replaceChild(frag, n);
   });
-}
+  h1.classList.add('is-split');
+})();
 
 </script>
 
