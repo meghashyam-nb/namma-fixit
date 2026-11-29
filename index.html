@@ -498,13 +498,45 @@ footer{background:#fff;border-top:1px solid var(--border);padding:56px 0 28px}
 .mcb-call{background:var(--brand)}
 .mcb-wa{background:var(--green)}
 
-/* Detailed job list per service */
+/* Full-bleed chapter modules — break the page into distinct sections */
+.chapter{position:relative;overflow:hidden;display:flex;align-items:center;
+         min-height:clamp(440px,66vh,680px);background:#050c1b;isolation:isolate}
+/* Oversized so there is room to travel on scroll without exposing an edge */
+.chapter-img{position:absolute;top:-14%;left:0;width:100%;height:128%;
+             object-fit:cover;z-index:0;will-change:transform}
+.chapter-scrim{position:absolute;inset:0;z-index:1;pointer-events:none;background:
+  linear-gradient(100deg,rgba(4,10,22,.95) 0%,rgba(4,10,22,.86) 36%,rgba(5,14,27,.55) 68%,rgba(5,14,27,.3) 100%),
+  linear-gradient(to top,rgba(4,10,22,.72) 0%,rgba(4,10,22,0) 44%)}
+.chapter-right .chapter-scrim{background:
+  linear-gradient(260deg,rgba(4,10,22,.95) 0%,rgba(4,10,22,.86) 36%,rgba(5,14,27,.55) 68%,rgba(5,14,27,.3) 100%),
+  linear-gradient(to top,rgba(4,10,22,.72) 0%,rgba(4,10,22,0) 44%)}
+.chapter-inner{position:relative;z-index:2}
+.chapter-right .chapter-inner{display:flex;justify-content:flex-end;text-align:right;flex-direction:column;align-items:flex-end}
+.chapter-eyebrow{display:inline-flex;font-size:.7rem;font-weight:800;letter-spacing:.14em;
+                 text-transform:uppercase;color:#93c5fd;margin-bottom:16px}
+.chapter h2{font-family:'Plus Jakarta Sans','Inter',sans-serif;
+            font-size:clamp(1.9rem,4.4vw,3.4rem);font-weight:900;color:#fff;
+            line-height:1.08;letter-spacing:-.042em;text-shadow:0 2px 24px rgba(0,0,0,.35)}
+.chapter p{font-size:1rem;color:rgba(255,255,255,.68);line-height:1.7;margin-top:18px;max-width:460px}
+.chapter .hcta{margin-top:28px}
+
+/* Detailed job list per service — collapsible modules */
 .svcdetail{padding:88px 0;background:var(--bg)}
-.sd-block{margin-top:30px}
-.sd-head{display:flex;align-items:center;gap:11px;margin-bottom:13px}
-.sd-ico{width:34px;height:34px;border-radius:9px;background:var(--brand-light);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
-.sd-head h3{font-size:.95rem;font-weight:800;color:var(--ink);letter-spacing:-.01em}
-.sd-grid{display:flex;flex-wrap:wrap;gap:8px}
+.sd-block{margin-top:12px;background:#fff;border:1.5px solid var(--border);
+          border-radius:var(--radius-lg);overflow:hidden}
+.sd-head{display:flex;align-items:center;gap:12px;width:100%;padding:17px 20px;
+         background:none;border:none;cursor:pointer;font-family:inherit;text-align:left}
+.sd-ico{width:36px;height:36px;border-radius:10px;background:var(--brand-light);display:flex;align-items:center;justify-content:center;font-size:1.05rem;flex-shrink:0}
+.sd-head h3{font-size:.95rem;font-weight:800;color:var(--ink);letter-spacing:-.01em;flex:1}
+.sd-count{font-size:.73rem;font-weight:700;color:var(--muted);background:var(--bg);
+          border:1px solid var(--border);padding:4px 10px;border-radius:50px;white-space:nowrap}
+.sd-chev{font-size:1.15rem;line-height:1;color:var(--muted);flex-shrink:0;
+         transition:transform .36s var(--ease)}
+.sd-head.is-open .sd-chev{transform:rotate(180deg)}
+/* Clipped rather than display:none so the job names stay indexable */
+.sd-grid{display:flex;flex-wrap:wrap;gap:8px;max-height:0;overflow:hidden;padding:0 20px;
+         transition:max-height .45s var(--ease),padding .35s var(--ease)}
+.sd-grid.is-open{max-height:620px;padding:2px 20px 20px}
 .sd-item{font-size:.78rem;font-weight:600;color:var(--ink-2);background:#fff;border:1.5px solid var(--border);padding:8px 14px;border-radius:50px;text-decoration:none;cursor:pointer;transition:border-color .2s,color .2s,background .2s,transform .2s}
 .sd-item:hover{border-color:var(--brand);color:var(--brand);background:var(--brand-light);transform:translateY(-2px)}
 
@@ -636,6 +668,13 @@ a:focus-visible,button:focus-visible,input:focus-visible{
   .footer-grid{grid-template-columns:1fr 1fr}
   .price-grid{grid-template-columns:1fr}
   .price-assure{grid-template-columns:1fr}
+  .chapter{min-height:auto;padding:68px 0}
+  .chapter-img{top:0;height:100%}
+  .chapter-scrim,.chapter-right .chapter-scrim{background:
+    linear-gradient(180deg,rgba(4,10,22,.9) 0%,rgba(4,10,22,.8) 45%,rgba(4,10,22,.94) 100%)}
+  .chapter-right .chapter-inner{align-items:flex-start;text-align:left}
+  .chapter p{font-size:.95rem}
+  .sd-grid.is-open{max-height:900px}
   .fab{bottom:82px}
   #btt{bottom:146px}
   #cookie{bottom:146px;left:16px;right:16px;max-width:none}
@@ -1005,6 +1044,22 @@ a:focus-visible,button:focus-visible,input:focus-visible{
   </div>
 </section>
 
+<!-- ██ CHAPTER — one number ██ -->
+<section class="chapter" data-parallax>
+  <img class="chapter-img"
+       src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1600&q=68&auto=format&fit=crop"
+       srcset="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&q=60&auto=format&fit=crop 800w,
+               https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1600&q=68&auto=format&fit=crop 1600w"
+       sizes="100vw" alt="Bright modern living room interior" loading="lazy" decoding="async" />
+  <div class="chapter-scrim" aria-hidden="true"></div>
+  <div class="container chapter-inner">
+    <div class="chapter-eyebrow">One number, every trade</div>
+    <h2>Stop hunting for<br/>a different person<br/>every single time.</h2>
+    <p>A leaking tap today, a switchboard next month, a full repaint before Deepavali. One number handles all of it — and we already know your home.</p>
+    <a class="hcta hcta-wa" href="#" onclick="return openWA('Hi! I need a home service from Namma Fixit.')">Book on WhatsApp</a>
+  </div>
+</section>
+
 <!-- ██ DETAILED JOB LIST ██ -->
 <section class="svcdetail" id="jobs">
   <div class="container">
@@ -1015,8 +1070,8 @@ a:focus-visible,button:focus-visible,input:focus-visible{
     </div>
 
     <div class="sd-block reveal">
-      <div class="sd-head"><span class="sd-ico">⚡</span><h3>Electrical work</h3></div>
-      <div class="sd-grid">
+      <button class="sd-head is-open" onclick="toggleJobs(this)" aria-expanded="true"><span class="sd-ico">⚡</span><h3>Electrical work</h3><span class="sd-count">15 jobs</span><span class="sd-chev" aria-hidden="true">⌄</span></button>
+      <div class="sd-grid is-open">
         <a class="sd-item" href="#" onclick="return openWA('Hi! I need help with: Switchboard replacement')">Switchboard replacement</a>
         <a class="sd-item" href="#" onclick="return openWA('Hi! I need help with: MCB and fuse box repair')">MCB &amp; fuse box repair</a>
         <a class="sd-item" href="#" onclick="return openWA('Hi! I need help with: House wiring and rewiring')">House wiring &amp; rewiring</a>
@@ -1036,7 +1091,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{
     </div>
 
     <div class="sd-block reveal">
-      <div class="sd-head"><span class="sd-ico">🚿</span><h3>Plumbing</h3></div>
+      <button class="sd-head" onclick="toggleJobs(this)" aria-expanded="false"><span class="sd-ico">🚿</span><h3>Plumbing</h3><span class="sd-count">14 jobs</span><span class="sd-chev" aria-hidden="true">⌄</span></button>
       <div class="sd-grid">
         <a class="sd-item" href="#" onclick="return openWA('Hi! I need help with: Tap and mixer replacement')">Tap &amp; mixer replacement</a>
         <a class="sd-item" href="#" onclick="return openWA('Hi! I need help with: Pipe leak repair')">Pipe leak repair</a>
@@ -1056,7 +1111,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{
     </div>
 
     <div class="sd-block reveal">
-      <div class="sd-head"><span class="sd-ico">❄️</span><h3>AC service &amp; repair</h3></div>
+      <button class="sd-head" onclick="toggleJobs(this)" aria-expanded="false"><span class="sd-ico">❄️</span><h3>AC service &amp; repair</h3><span class="sd-count">12 jobs</span><span class="sd-chev" aria-hidden="true">⌄</span></button>
       <div class="sd-grid">
         <a class="sd-item" href="#" onclick="return openWA('Hi! I need help with: AC servicing')">AC servicing</a>
         <a class="sd-item" href="#" onclick="return openWA('Hi! I need help with: AC gas refill')">AC gas refill</a>
@@ -1074,7 +1129,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{
     </div>
 
     <div class="sd-block reveal">
-      <div class="sd-head"><span class="sd-ico">🔨</span><h3>Carpentry</h3></div>
+      <button class="sd-head" onclick="toggleJobs(this)" aria-expanded="false"><span class="sd-ico">🔨</span><h3>Carpentry</h3><span class="sd-count">12 jobs</span><span class="sd-chev" aria-hidden="true">⌄</span></button>
       <div class="sd-grid">
         <a class="sd-item" href="#" onclick="return openWA('Hi! I need help with: Door repair and alignment')">Door repair &amp; alignment</a>
         <a class="sd-item" href="#" onclick="return openWA('Hi! I need help with: Door lock replacement')">Door lock replacement</a>
@@ -1092,7 +1147,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{
     </div>
 
     <div class="sd-block reveal">
-      <div class="sd-head"><span class="sd-ico">🎨</span><h3>Painting &amp; finishing</h3></div>
+      <button class="sd-head" onclick="toggleJobs(this)" aria-expanded="false"><span class="sd-ico">🎨</span><h3>Painting &amp; finishing</h3><span class="sd-count">11 jobs</span><span class="sd-chev" aria-hidden="true">⌄</span></button>
       <div class="sd-grid">
         <a class="sd-item" href="#" onclick="return openWA('Hi! I need help with: Full home painting')">Full home painting</a>
         <a class="sd-item" href="#" onclick="return openWA('Hi! I need help with: Single room painting')">Single room painting</a>
@@ -1109,7 +1164,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{
     </div>
 
     <div class="sd-block reveal">
-      <div class="sd-head"><span class="sd-ico">🧹</span><h3>Home cleaning</h3></div>
+      <button class="sd-head" onclick="toggleJobs(this)" aria-expanded="false"><span class="sd-ico">🧹</span><h3>Home cleaning</h3><span class="sd-count">10 jobs</span><span class="sd-chev" aria-hidden="true">⌄</span></button>
       <div class="sd-grid">
         <a class="sd-item" href="#" onclick="return openWA('Hi! I need help with: Full home deep cleaning')">Full home deep cleaning</a>
         <a class="sd-item" href="#" onclick="return openWA('Hi! I need help with: Bathroom deep cleaning')">Bathroom deep cleaning</a>
@@ -1125,7 +1180,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{
     </div>
 
     <div class="sd-block reveal">
-      <div class="sd-head"><span class="sd-ico">📹</span><h3>CCTV &amp; security</h3></div>
+      <button class="sd-head" onclick="toggleJobs(this)" aria-expanded="false"><span class="sd-ico">📹</span><h3>CCTV &amp; security</h3><span class="sd-count">9 jobs</span><span class="sd-chev" aria-hidden="true">⌄</span></button>
       <div class="sd-grid">
         <a class="sd-item" href="#" onclick="return openWA('Hi! I need help with: CCTV camera installation')">CCTV camera installation</a>
         <a class="sd-item" href="#" onclick="return openWA('Hi! I need help with: CCTV repair and servicing')">CCTV repair &amp; servicing</a>
@@ -1140,7 +1195,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{
     </div>
 
     <div class="sd-block reveal">
-      <div class="sd-head"><span class="sd-ico">🔧</span><h3>Appliance repair</h3></div>
+      <button class="sd-head" onclick="toggleJobs(this)" aria-expanded="false"><span class="sd-ico">🔧</span><h3>Appliance repair</h3><span class="sd-count">11 jobs</span><span class="sd-chev" aria-hidden="true">⌄</span></button>
       <div class="sd-grid">
         <a class="sd-item" href="#" onclick="return openWA('Hi! I need help with: Washing machine repair')">Washing machine repair</a>
         <a class="sd-item" href="#" onclick="return openWA('Hi! I need help with: Refrigerator repair')">Refrigerator repair</a>
@@ -1157,7 +1212,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{
     </div>
 
     <div class="sd-block reveal">
-      <div class="sd-head"><span class="sd-ico">🐛</span><h3>Pest control</h3></div>
+      <button class="sd-head" onclick="toggleJobs(this)" aria-expanded="false"><span class="sd-ico">🐛</span><h3>Pest control</h3><span class="sd-count">10 jobs</span><span class="sd-chev" aria-hidden="true">⌄</span></button>
       <div class="sd-grid">
         <a class="sd-item" href="#" onclick="return openWA('Hi! I need help with: Cockroach control')">Cockroach control</a>
         <a class="sd-item" href="#" onclick="return openWA('Hi! I need help with: Termite treatment')">Termite treatment</a>
@@ -1173,7 +1228,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{
     </div>
 
     <div class="sd-block reveal">
-      <div class="sd-head"><span class="sd-ico">🧱</span><h3>Masonry &amp; brickwork</h3></div>
+      <button class="sd-head" onclick="toggleJobs(this)" aria-expanded="false"><span class="sd-ico">🧱</span><h3>Masonry &amp; brickwork</h3><span class="sd-count">10 jobs</span><span class="sd-chev" aria-hidden="true">⌄</span></button>
       <div class="sd-grid">
         <a class="sd-item" href="#" onclick="return openWA('Hi! I need help with: Brick and block wall construction')">Brick &amp; block wall</a>
         <a class="sd-item" href="#" onclick="return openWA('Hi! I need help with: Plastering and re-plastering')">Plastering</a>
@@ -1189,7 +1244,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{
     </div>
 
     <div class="sd-block reveal">
-      <div class="sd-head"><span class="sd-ico">🪵</span><h3>Ply &amp; interior work</h3></div>
+      <button class="sd-head" onclick="toggleJobs(this)" aria-expanded="false"><span class="sd-ico">🪵</span><h3>Ply &amp; interior work</h3><span class="sd-count">10 jobs</span><span class="sd-chev" aria-hidden="true">⌄</span></button>
       <div class="sd-grid">
         <a class="sd-item" href="#" onclick="return openWA('Hi! I need help with: False ceiling')">False ceiling</a>
         <a class="sd-item" href="#" onclick="return openWA('Hi! I need help with: Gypsum board work')">Gypsum board work</a>
@@ -1344,6 +1399,22 @@ a:focus-visible,button:focus-visible,input:focus-visible{
         <div><strong>Cash, UPI or transfer</strong><span>Pay whichever way suits you once the work is done.</span></div>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- ██ CHAPTER — local ██ -->
+<section class="chapter chapter-right" data-parallax>
+  <img class="chapter-img"
+       src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1600&q=68&auto=format&fit=crop"
+       srcset="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=60&auto=format&fit=crop 800w,
+               https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1600&q=68&auto=format&fit=crop 1600w"
+       sizes="100vw" alt="Modern home exterior at dusk" loading="lazy" decoding="async" />
+  <div class="chapter-scrim" aria-hidden="true"></div>
+  <div class="container chapter-inner">
+    <div class="chapter-eyebrow">Built for the coast</div>
+    <h2>We know what<br/>the monsoon does<br/>to a house here.</h2>
+    <p>Salt air, seepage, rusted fittings, damp walls after the rains. Our pros work on coastal homes every week, so they fix the cause rather than painting over it.</p>
+    <a class="hcta hcta-call" href="tel:+917349148609">Call 73491 48609</a>
   </div>
 </section>
 
@@ -1843,6 +1914,52 @@ document.querySelectorAll('.scard-btn,.btn-wa-big,.nav-wa,.emer-btn').forEach(fu
     this.appendChild(sp); setTimeout(function() { sp.remove(); }, 650);
   });
 });
+
+// Job group accordion
+function toggleJobs(btn) {
+  var grid = btn.nextElementSibling;
+  var open = btn.classList.toggle('is-open');
+  btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  if (grid) grid.classList.toggle('is-open', open);
+  return false;
+}
+
+// Parallax on the hero and chapter images.
+// Desktop only, transform-only, and driven from a single rAF-throttled passive
+// scroll listener so it cannot cause the scroll jank reported on mobile.
+(function () {
+  if (!window.matchMedia('(min-width:769px)').matches) return;
+  if (window.matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+
+  var targets = [];
+  document.querySelectorAll('[data-parallax] .chapter-img').forEach(function (el) {
+    targets.push({ el: el, strength: 0.14 });
+  });
+  var heroImg = document.querySelector('.hero-img');
+  if (heroImg) targets.push({ el: heroImg, strength: 0.18 });
+  if (!targets.length) return;
+
+  var ticking = false;
+  function update() {
+    ticking = false;
+    var vh = window.innerHeight;
+    for (var i = 0; i < targets.length; i++) {
+      var t = targets[i];
+      var box = t.el.getBoundingClientRect();
+      if (box.bottom < -200 || box.top > vh + 200) continue;
+      // -1 above the viewport, +1 below it
+      var progress = ((box.top + box.height / 2) - vh / 2) / vh;
+      var shift = Math.max(-80, Math.min(80, progress * t.strength * vh));
+      t.el.style.transform = 'translate3d(0,' + shift.toFixed(1) + 'px,0)';
+    }
+  }
+  function onScroll() {
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+  update();
+})();
 
 // FAQ accordion
 function toggleFaq(btn) {
