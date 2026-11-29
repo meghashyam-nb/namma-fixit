@@ -1,0 +1,31 @@
+{
+  "name": "Namma Fixit — Home Services in Mangalore",
+  "short_name": "Namma Fixit",
+  "description": "Verified electricians, plumbers, AC technicians, carpenters and painters across Mangalore, Udupi and Manipal. Book by call or WhatsApp.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#050c1b",
+  "theme_color": "#060d1e",
+  "lang": "en-IN",
+  "categories": ["business", "lifestyle", "utilities"],
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    {
+      "name": "Book on WhatsApp",
+      "short_name": "WhatsApp",
+      "url": "https://wa.me/917349148609?text=Hi!%20I%20need%20a%20home%20service%20from%20Namma%20Fixit.",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Areas we serve",
+      "short_name": "Areas",
+      "url": "/#areas",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}
